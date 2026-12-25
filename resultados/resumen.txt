@@ -1,0 +1,152 @@
+## C1 politicas: misiones 14400 terrenos 1800 transitables 1381
+frenado correcto en terrenos imposibles (419): {'C0': np.float64(85.0), 'C1': np.float64(62.1), 'C2': np.float64(66.1), 'C3': np.float64(64.4), 'C4': np.float64(65.9), 'adaptativa': np.float64(67.1), 'costmap2D': np.float64(87.1)} ; dano: {'C0': np.float64(11.0), 'C1': np.float64(22.7), 'C2': np.float64(18.1), 'C3': np.float64(17.7), 'C4': np.float64(16.2), 'adaptativa': np.float64(16.9), 'costmap2D': np.float64(12.9)}
+  politica    n  exito  ic_inf  ic_sup  dano  sin_ruta  mop_m  tiempo     ms
+ costmap2D 1381  17.31   15.40   19.39  2.82     79.87   0.61   19.95  19.98
+        C0 1381  77.77   75.50   79.88  7.39     14.84   5.03   27.44 109.32
+        C1 1381  78.86   76.62   80.93  6.08     15.06   4.12   24.81 190.12
+        C2 1381  81.61   79.48   83.56  3.84     14.55   5.51   24.98 215.64
+        C3 1381  87.83   86.01   89.45  1.81     10.35   7.59   24.52 254.15
+        C4 1381  87.11   85.24   88.78  2.24     10.64   9.81   25.00 308.31
+adaptativa 1381  87.04   85.16   88.71  4.71      8.25   5.48   26.76 178.44
+   oraculo 1381 100.00   99.72  100.00  0.00      0.00   0.66   22.27  88.78
+adaptativa vs C0        gana 173 pierde 45 McNemar-Holm p=3.4e-18 | n=1029 razon ops 1.06 (Wilcoxon p=8e-168) razon tiempo 0.97
+adaptativa vs C1        gana 173 pierde 60 McNemar-Holm p=2.8e-13 | n=1029 razon ops 1.29 (Wilcoxon p=2e-120) razon tiempo 1.12
+adaptativa vs C2        gana 153 pierde 78 McNemar-Holm p=2.7e-06 | n=1049 razon ops 1.03 (Wilcoxon p=9e-05) razon tiempo 1.12
+adaptativa vs C3        gana 83 pierde 94 McNemar-Holm p=0.9 | n=1119 razon ops 0.76 (Wilcoxon p=1e-87) razon tiempo 1.13
+adaptativa vs C4        gana 91 pierde 92 McNemar-Holm p=1 | n=1111 razon ops 0.61 (Wilcoxon p=6e-151) razon tiempo 1.12
+adaptativa vs costmap2D gana 963 pierde 0 McNemar-Holm p=1.5e-289 | n=239 razon ops 8.21 (Wilcoxon p=6e-41) razon tiempo 1.26
+diferencia de exito adaptativa - C3: -0.8 puntos, IC95 [-2.7, 1.1]
+diferencia de exito adaptativa - C4: -0.1 puntos, IC95 [-2.0, 1.8]
+tiempo mediano de mision (s) segun la velocidad del computador (Mop/s), exitos comunes con C4
+ Mop/s  adaptativa   C3    C4
+     2        79.8 94.5 114.7
+     5        47.9 51.7  62.4
+    10        36.8 37.3  42.3
+    20        31.5 30.4  32.9
+    50        28.1 25.7  27.0
+   100        27.0 24.3  24.5
+  1000        26.0 23.1  22.7
+variante   costmap2D    C0    C1    C2    C3    C4  adaptativa  oraculo
+escena                                                                 
+escaleras        0.0  69.8  84.8  86.7  95.7  94.0        90.5    100.0
+hospital        52.7  86.6  77.5  74.6  77.2  77.9        88.4    100.0
+montana          0.6  76.6  75.2  83.6  90.6  89.5        83.0    100.0
+variante    costmap2D    C0    C1    C2    C3    C4  adaptativa  oraculo
+robot                                                                   
+bipedo           19.6  85.5  87.8  89.4  91.3  93.6        91.0    100.0
+cuadrupedo       15.9  87.4  89.7  90.7  92.7  93.0        92.7    100.0
+hexapodo         13.2  67.8  79.1  85.2  91.3  90.0        83.3    100.0
+orugas           18.0  85.0  76.8  82.4  87.3  86.9        87.3    100.0
+ruedas           21.6  55.8  49.5  47.4  69.5  62.6        77.4    100.0
+variante    costmap2D    C0    C1    C2    C3    C4  adaptativa  oraculo
+dificultad                                                              
+0.25             22.9  93.1  92.9  93.1  96.9  95.1        98.0    100.0
+0.50             19.3  85.3  82.5  83.7  91.0  90.3        92.6    100.0
+0.75             10.7  65.7  74.1  77.7  84.1  83.8        83.2    100.0
+1.00             10.1  43.6  44.7  55.9  64.9  66.0        54.3    100.0
+uso de niveles adaptativa (% ciclos): {'u0': 82.2, 'u1': 5.9, 'u2': 3.0, 'u3': 1.9, 'u4': 7.1}
+fraccion de ciclos con profundidad por escena y robot (%)
+escena      escaleras  hospital  montana
+robot                                   
+bipedo           17.0       8.3     19.4
+cuadrupedo       17.8      10.3     17.5
+hexapodo         28.9      10.1     21.5
+orugas            6.1      11.3     20.6
+ruedas           28.2      10.5     35.9
+dificultad  0.25  0.50  0.75  1.00
+robot                             
+bipedo       5.1   8.1  24.0  30.5
+cuadrupedo   6.6  10.4  24.8  26.7
+hexapodo     6.2   9.0  29.3  52.1
+orugas       4.9   9.0  23.3  36.4
+ruedas      17.2  28.5  30.5  24.2
+## C2 variantes, terrenos transitables 930
+             variante  exito  mop_m  razon_ops  razon_tiempo  escalares  p_holm
+           adaptativa 87.204  5.472      1.000         1.000   875520.0     NaN
+sin_muestreo_dirigido 86.667  6.677      1.133         0.989   875520.0   1.000
+       sin_primitivas 89.355  5.469      1.000         1.000   875520.0   0.155
+        sin_mecanismo 87.957  5.717      1.008         0.979   875520.0   1.000
+             recon_ED 86.344  5.459      1.000         1.000   852480.0   1.000
+            recon_PSO 86.667  5.465      1.000         1.000   875520.0   1.000
+              estereo 69.785  5.381      1.000         1.006   875520.0   0.000
+           tray_astar 86.882  5.018      0.913         0.999        0.0   1.000
+        tray_consenso 86.559  5.475      0.999         0.993   426240.0   1.000
+             tray_dgd 87.312  5.480      1.000         0.999   875520.0   1.000
+          tray_diging 87.097  5.496      1.000         0.999  1751040.0   1.000
+           tray_extra 87.527  5.481      1.000         1.000   875520.0   1.000
+            tray_mppi 80.323  6.603      1.234         1.014        0.0   0.000
+    C4_sin_primitivas 87.204  6.091      1.027         0.869   852480.0   1.000
+    C3_sin_primitivas 89.247  5.366      0.897         0.866   852480.0   0.976
+    C2_sin_primitivas 86.989  4.695      0.819         0.888   875520.0   1.000
+## Sensibilidad
+C2_sin_primitivas: exito 87.0; rayos por mision 15200 contra 1850 de la adaptativa (razon 0.12); p Wilcoxon ops 1e-53
+C3_sin_primitivas: exito 89.2; rayos por mision 45600 contra 1900 de la adaptativa (razon 0.04); p Wilcoxon ops 8e-20
+C4_sin_primitivas: exito 87.2; rayos por mision 152000 contra 1800 de la adaptativa (razon 0.01); p Wilcoxon ops 0.07
+razon de operaciones adaptativa / fija segun el costo por fotograma (Mop)
+             fija  0.1  0.5    1  1.5    2    5   20
+C2_sin_primitivas 0.37 0.54 0.76 0.99 1.22 2.59 9.19
+C3_sin_primitivas 0.33 0.48 0.69 0.90 1.11 2.35 8.20
+C4_sin_primitivas 0.28 0.42 0.60 0.78 0.97 2.02 7.10
+sin criterio de mecanismo, ruedas: razon rayos 1.00, razon ops 1.000, ciclos con profundidad 20.6 % contra 20.6 %
+sin criterio de mecanismo, orugas: razon rayos 0.94, razon ops 1.023, ciclos con profundidad 20.3 % contra 14.7 %
+sin criterio de mecanismo, bipedo: razon rayos 0.99, razon ops 1.009, ciclos con profundidad 20.0 % contra 15.9 %
+sin criterio de mecanismo, cuadrupedo: razon rayos 1.06, razon ops 1.015, ciclos con profundidad 20.6 % contra 14.8 %
+sin criterio de mecanismo, hexapodo: razon rayos 1.01, razon ops 1.018, ciclos con profundidad 29.4 % contra 24.2 %
+## B2 anillo 6 sin perdida
+          brecha     p90  llegan  iters   desac     esc
+metodo                                                 
+admm      0.0116  0.0877  0.9167   15.0  0.0047   76800
+consenso  0.4216  0.6492  0.0278   14.0  0.0000   38400
+dgd       0.0508  0.2181  0.7778   43.5  0.0461   76800
+diging    0.0886  0.2723  0.5556   46.5  0.0073  153600
+extra     0.0408  0.1809  0.7778   34.5  0.0050   76800
+mppi      0.0996  0.5485  0.5000    6.0  0.0000       0
+Friedman p=1.2e-28
+ADMM vs extra,dgd,diging,consenso,mppi Holm: ['3.7e-08', '3.8e-09', '1.5e-10', '1.5e-10', '1.1e-07']
+## A1 104160 ajustes
+iou
+evaluaciones   100    250    500    1000   2000
+algoritmo                                      
+caja_minima   0.298    NaN    NaN    NaN    NaN
+nelder_mead   0.307  0.306  0.306  0.307  0.307
+aleatoria     0.277  0.303  0.322  0.336  0.350
+PSO           0.285  0.320  0.339  0.348  0.352
+CMA-ES        0.306  0.360  0.380  0.383  0.380
+ED            0.318  0.360  0.376  0.380  0.381
+AG            0.312  0.354  0.374  0.389  0.404
+iou_planta
+evaluaciones   100    250    500    1000   2000
+algoritmo                                      
+caja_minima   0.422    NaN    NaN    NaN    NaN
+nelder_mead   0.451  0.452  0.453  0.453  0.453
+aleatoria     0.410  0.448  0.476  0.497  0.518
+PSO           0.424  0.472  0.494  0.499  0.503
+CMA-ES        0.456  0.535  0.559  0.554  0.543
+ED            0.469  0.532  0.549  0.546  0.544
+AG            0.458  0.521  0.552  0.571  0.588
+Friedman (1000 eval) p=0 n=3360; rangos medios {'caja_minima': 5.09, 'nelder_mead': 4.58, 'aleatoria': 4.25, 'PSO': 4.04, 'CMA-ES': 3.38, 'ED': 3.48, 'AG': 3.18}
+AG vs {'caja_minima': '1.2e-239', 'nelder_mead': '2.9e-162', 'aleatoria': '1.1e-107', 'PSO': '1.5e-70', 'CMA-ES': '0.00022', 'ED': '1.2e-14'} dif medias {'caja_minima': np.float64(0.149), 'nelder_mead': np.float64(0.118), 'aleatoria': np.float64(0.074), 'PSO': np.float64(0.072), 'CMA-ES': np.float64(0.018), 'ED': np.float64(0.025), 'AG': np.float64(0.0)}
+vistas        1             3      
+sensor  estereo lidar estereo lidar
+objeto                             
+camilla    0.36  0.34    0.58  0.59
+carro      0.44  0.46    0.57  0.60
+hoyo       0.33  0.42    0.50  0.61
+piedra     0.55  0.63    0.57  0.67
+roca       0.70  0.74    0.81  0.80
+senal      0.35  0.40    0.46  0.51
+silla      0.45  0.51    0.62  0.64
+vistas      1     3
+objeto             
+camilla  0.16  0.29
+carro    0.19  0.24
+hoyo     0.29  0.51
+piedra   0.53  0.57
+roca     0.65  0.74
+senal    0.25  0.32
+silla    0.22  0.29
+rayos    60     150    400    1200
+vistas                            
+1       0.437  0.503  0.492  0.471
+3       0.515  0.623  0.655  0.644
+ms medianos 1000 eval {'AG': 1.3, 'CMA-ES': 9.6, 'ED': 1.3, 'PSO': 1.2, 'aleatoria': 2.5, 'nelder_mead': 10.5}
