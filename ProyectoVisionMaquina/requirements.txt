@@ -1,0 +1,9 @@
+# Proyecto Vision de Maquina - UNAL
+numpy>=1.24.0
+scipy>=1.10.0
+open3d>=0.17.0
+matplotlib>=3.7.0
+plotly>=5.15.0
+jupyter>=1.0.0
+notebook>=6.5.0
+pillow>=9.0.0

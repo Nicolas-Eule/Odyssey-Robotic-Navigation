@@ -1,0 +1,238 @@
+===============================================================================
+ PROYECTO VISION DE MAQUINA - UNAL
+ Procesamiento y depuracion de nubes de puntos para la percepcion de robots
+ INSTRUCCIONES DE INSTALACION Y EJECUCION
+===============================================================================
+
+Este archivo explica, paso a paso, que debe estar instalado en el computador y
+como abrir y ejecutar el notebook del proyecto. Sirve para Windows, Linux o
+macOS. Al final se describe la estructura de carpetas.
+
+
+-------------------------------------------------------------------------------
+ 1. QUE SE NECESITA INSTALADO (RESUMEN)
+-------------------------------------------------------------------------------
+
+  1. Python 3.9 o superior (se recomienda Python 3.10 u 3.11).
+  2. El gestor de paquetes pip (viene incluido con Python).
+  3. Las librerias de Python listadas en requirements.txt.
+  4. Un entorno para abrir notebooks: Jupyter Notebook, JupyterLab o
+     Visual Studio Code con la extension de Python y Jupyter.
+
+Nota importante sobre Python 3.12 y 3.13: la libreria Open3D puede tardar en
+publicar soporte para las versiones mas nuevas de Python. Si al instalar
+Open3D aparece un error de "no matching distribution", use Python 3.10 u 3.11,
+que son las versiones mas compatibles a la fecha.
+
+
+-------------------------------------------------------------------------------
+ 2. INSTALACION DE PYTHON
+-------------------------------------------------------------------------------
+
+WINDOWS
+  1. Descargue Python desde https://www.python.org/downloads/
+  2. Ejecute el instalador y, MUY IMPORTANTE, marque la casilla
+     "Add Python to PATH" antes de continuar.
+  3. Finalice la instalacion.
+  4. Para comprobar, abra "Simbolo del sistema" (CMD) y escriba:
+        python --version
+     Debe mostrar la version instalada (por ejemplo Python 3.11.9).
+
+LINUX (Ubuntu / Debian)
+  1. Abra una terminal y ejecute:
+        sudo apt update
+        sudo apt install python3 python3-pip python3-venv
+  2. Compruebe con:
+        python3 --version
+
+macOS
+  1. Instale Python desde https://www.python.org/downloads/ o con Homebrew:
+        brew install python
+  2. Compruebe con:
+        python3 --version
+
+
+-------------------------------------------------------------------------------
+ 3. PREPARAR EL PROYECTO Y EL ENTORNO
+-------------------------------------------------------------------------------
+
+  1. Descomprima el archivo ProyectoVisionMaquina.zip en una carpeta de su
+     eleccion. Quedara una carpeta llamada "ProyectoVisionMaquina".
+
+  2. Abra una terminal DENTRO de esa carpeta:
+       - Windows: abra la carpeta en el Explorador, escriba "cmd" en la barra
+         de direcciones y presione Enter.
+       - Linux / macOS: use "cd" hasta la carpeta, por ejemplo:
+             cd ruta/donde/descomprimio/ProyectoVisionMaquina
+
+  3. (RECOMENDADO) Cree un entorno virtual para aislar las librerias del
+     proyecto y no afectar otras instalaciones de Python:
+
+       Windows:
+             python -m venv venv
+             venv\Scripts\activate
+
+       Linux / macOS:
+             python3 -m venv venv
+             source venv/bin/activate
+
+     Cuando el entorno esta activo, el nombre "(venv)" aparece al inicio de la
+     linea de la terminal. Para salir del entorno se escribe: deactivate
+
+
+-------------------------------------------------------------------------------
+ 4. INSTALAR LAS LIBRERIAS
+-------------------------------------------------------------------------------
+
+  Con la terminal abierta en la carpeta del proyecto (y el entorno virtual
+  activo si lo creo), ejecute:
+
+       Windows:
+             python -m pip install --upgrade pip
+             pip install -r requirements.txt
+
+       Linux / macOS:
+             python3 -m pip install --upgrade pip
+             pip install -r requirements.txt
+
+  Esto instala automaticamente todo lo necesario. Las librerias que se
+  instalan y para que sirven son:
+
+     - numpy        Calculo numerico; base de todo el manejo de puntos.
+     - scipy        Estructura k-d tree para buscar vecinos de forma eficiente.
+     - open3d       Lectura de nubes, segmentacion y reconstruccion 3D.
+     - matplotlib   Graficas estaticas (comparaciones, mapas 2D).
+     - plotly       Visualizaciones 3D interactivas (rotar la nube).
+     - jupyter      Entorno para abrir y ejecutar el notebook.
+     - notebook     Interfaz clasica de Jupyter Notebook.
+
+  Si agrego la celda que muestra la foto del pasillo con la libreria Pillow,
+  instalela tambien con:
+             pip install pillow
+
+  La instalacion de Open3D es la mas pesada y puede tardar varios minutos;
+  es normal.
+
+
+-------------------------------------------------------------------------------
+ 5. ABRIR Y EJECUTAR EL NOTEBOOK
+-------------------------------------------------------------------------------
+
+  El notebook principal es:
+       notebooks/Proyecto_Vision_Maquina_UNAL.ipynb
+
+  OPCION A - Con Jupyter (en el navegador)
+    1. En la terminal, dentro de la carpeta del proyecto, ejecute:
+             jupyter notebook
+       (o bien:  jupyter lab)
+    2. Se abrira el navegador. Entre a la carpeta "notebooks" y haga clic en
+       Proyecto_Vision_Maquina_UNAL.ipynb
+    3. Para ejecutar todo: menu "Run" -> "Run All Cells".
+       Para ejecutar celda por celda: seleccione una celda y presione
+       Shift + Enter.
+
+  OPCION B - Con Visual Studio Code
+    1. Instale VS Code y, desde su panel de extensiones, las extensiones
+       "Python" y "Jupyter" (de Microsoft).
+    2. Abra la carpeta del proyecto: menu "File" -> "Open Folder".
+    3. Abra notebooks/Proyecto_Vision_Maquina_UNAL.ipynb
+    4. Arriba a la derecha, seleccione el interprete de Python (el del entorno
+       virtual "venv" si lo creo).
+    5. Use el boton "Run All" para ejecutar todo el notebook.
+
+
+-------------------------------------------------------------------------------
+ 6. RECOMENDACIONES DE EJECUCION
+-------------------------------------------------------------------------------
+
+  - Ejecute las celdas EN ORDEN de principio a fin. Muchas celdas usan
+    variables definidas en celdas anteriores; ejecutarlas salteadas produce
+    errores de "variable no definida".
+
+  - La PRIMERA ejecucion requiere conexion a internet: Open3D descarga las
+    nubes de puntos y las imagenes de referencia y las guarda en cache. Las
+    siguientes ejecuciones ya funcionan sin conexion.
+
+  - Las celdas de optimizacion (seccion 10) y de reconstruccion pueden tardar
+    de uno a varios minutos cada una; es normal, estan evaluando muchas
+    configuraciones.
+
+  - Las visualizaciones 3D son interactivas: se rotan con clic sostenido y se
+    hace acercamiento con la rueda del raton.
+
+  - Si una imagen agregada por usted (por ejemplo la foto del pasillo) no
+    aparece, verifique que el archivo este en la carpeta "notebooks", junto al
+    notebook, y que el nombre coincida exactamente con el del codigo.
+
+
+-------------------------------------------------------------------------------
+ 7. SOLUCION DE PROBLEMAS FRECUENTES
+-------------------------------------------------------------------------------
+
+  "python no se reconoce como comando" (Windows)
+       Python no quedo en el PATH. Reinstale marcando "Add Python to PATH", o
+       use "py" en lugar de "python".
+
+  "No matching distribution found for open3d"
+       Su version de Python es demasiado nueva o demasiado antigua para Open3D.
+       Use Python 3.10 u 3.11.
+
+  "ModuleNotFoundError: No module named 'open3d'" (u otra libreria)
+       Las librerias no se instalaron o el notebook esta usando otro Python.
+       Reactive el entorno virtual y repita el paso 4; en VS Code verifique que
+       el interprete seleccionado sea el del entorno "venv".
+
+  "NameError: name '...' is not defined"
+       Ejecuto una celda sin haber ejecutado las anteriores. Use "Run All" o
+       ejecute desde el inicio.
+
+  Una visualizacion 3D no se ve
+       Asegurese de que la libreria plotly quedo instalada y de que ejecuto la
+       celda completa. En Jupyter clasico puede requerir recargar la pagina.
+
+
+-------------------------------------------------------------------------------
+ 8. ESTRUCTURA DE CARPETAS DEL PROYECTO
+-------------------------------------------------------------------------------
+
+  ProyectoVisionMaquina/
+  |
+  |-- notebooks/          Notebook principal del proyecto. Es lo que se abre y
+  |                       ejecuta. Aqui tambien van las imagenes propias que se
+  |                       muestren en el notebook (p. ej. la foto del pasillo).
+  |
+  |-- modules/            Codigo fuente del proyecto, separado por funcion:
+  |                         point_filters.py        Filtros de depuracion.
+  |                         point_segmentation.py   Segmentacion (RANSAC, etc.).
+  |                         point_features.py       Descriptores (PCA, FPFH).
+  |                         point_optimizer.py      Optimizadores (NSGA-II/III,
+  |                                                 PSO, busqueda bayesiana).
+  |                         point_reconstruction.py Reconstruccion de superficies
+  |                                                 y su optimizacion.
+  |                       El notebook importa estos modulos; no se ejecutan
+  |                       directamente.
+  |
+  |-- datasets/           Datos del proyecto.
+  |                         raw/        Nubes sin procesar (si se guardan).
+  |                         processed/  Nubes ya procesadas (si se guardan).
+  |                       Las nubes de referencia de Open3D NO se guardan aqui:
+  |                       se descargan a una cache del sistema en la primera
+  |                       ejecucion.
+  |
+  |-- results/            Carpeta para guardar salidas del proyecto (figuras,
+  |                       configuraciones optimas, mallas exportadas).
+  |
+  |-- docs/               Documentacion del proyecto.
+  |
+  |-- download_datasets.py  Script auxiliar para descargar datasets por
+  |                         adelantado (opcional; el notebook ya los descarga
+  |                         cuando los necesita).
+  |
+  |-- requirements.txt    Lista de librerias que instala el paso 4.
+  |
+  |-- INSTRUCCIONES.txt   Este archivo.
+
+
+===============================================================================
+ FIN DE LAS INSTRUCCIONES
+===============================================================================
