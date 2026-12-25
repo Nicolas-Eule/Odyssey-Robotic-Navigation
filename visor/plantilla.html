@@ -1,0 +1,56 @@
+<title>Odyssey Robotic Navigation</title>
+<meta name="claude:search" content="Odyssey Robotic Navigation: simulador 3D interactivo de navegación de robots móviles. Se elige un pasillo de hospital, una montaña o unas escaleras, el porcentaje de dificultad, el tipo de robot y cuánto cómputo dedica a percibir; el robot llega, se cae o queda varado. Muestra nube de puntos, mapa de transitabilidad, objetos reconstruidos y la ruta óptima.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161718);--ink:light-dark(#17191a,#ecedec);--sua:light-dark(#5b6063,#a4a9ab);--lin:light-dark(#d9dbda,#34373a);--pl:light-dark(#f2f3f2,#212325);--ac:light-dark(#c2410c,#f0834a)}
+:root{--cielo:#e9ebea;--n1:#b9bec1;--n2:#8fa6b8;--n3:#5f86a3;--n4:#2f6489;--n5:#0d3c5c;--bien:#6d9fbd;--mal:#c2410c;--prim:#17191a;--ac:#c2410c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--cielo:#1d1f21;--n1:#5d6366;--n2:#5b7d95;--n3:#6fa3c4;--n4:#9cc9e4;--n5:#dcf0fb;--bien:#4d84a6;--mal:#f0834a;--prim:#fff;--ac:#f0834a}}
+:root[data-theme=dark]{color-scheme:dark;--cielo:#1d1f21;--n1:#5d6366;--n2:#5b7d95;--n3:#6fa3c4;--n4:#9cc9e4;--n5:#dcf0fb;--bien:#4d84a6;--mal:#f0834a;--prim:#fff;--ac:#f0834a}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;display:grid;grid-template-columns:330px minmax(0,1fr) 290px;overflow:hidden}
+aside{overflow-y:auto;padding:18px 18px 28px;padding-left:max(18px,env(safe-area-inset-left,0px));background:var(--bg)}
+#der{border-left:1px solid var(--lin);padding-left:18px;padding-right:max(18px,env(safe-area-inset-right,0px))}#izq{border-right:1px solid var(--lin)}
+h1{font:600 25px/1.08 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;margin:0 0 8px;text-wrap:balance}h2{font:600 15px/1.2 "IBM Plex Sans",sans-serif;margin:22px 0 8px}p{margin:0 0 10px;color:var(--sua)}p b{color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button,.b{font:inherit;color:inherit;min-height:40px;padding:6px 11px;border:1px solid var(--lin);background:var(--bg);border-radius:4px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b:hover,.seg button:hover{border-color:var(--ink)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:inherit;font-size:16px;width:100%;min-height:42px;padding:6px 8px;border:1px solid var(--lin);border-radius:4px;background:var(--bg);color:inherit}
+label.f{display:block;margin:10px 0 4px;color:var(--sua);font-size:14px}.fila{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+.ch{display:flex;align-items:center;gap:9px;min-height:34px}.ch input{width:18px;height:18px;accent-color:var(--ink);flex:none}.ch i{width:14px;height:4px;flex:none;border-radius:2px}
+#lienzo{position:relative;overflow:hidden;background:var(--cielo)}#lienzo canvas{display:block;touch-action:none}
+#hud{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 14px;background:var(--bg)}
+.num{display:flex;gap:6px 26px;flex-wrap:wrap;align-items:baseline}.num div{color:var(--sua);font-size:14px}.num b{font:600 23px/1.1 "IBM Plex Sans Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}#h-n{border-bottom:4px solid var(--c)}
+#bar{position:relative;height:42px;margin:9px 0;border-bottom:1px solid var(--sua);cursor:pointer;touch-action:none}#bar i{position:absolute;bottom:0;border-radius:2px 2px 0 0}#cur{position:absolute;top:0;bottom:0;width:2px;background:var(--ac)}
+#fin{position:absolute;left:16px;top:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);padding:9px 14px;border-radius:4px;font-weight:600;font-size:17px;background:var(--ink);color:var(--bg)}#fin.no{background:var(--ac);color:light-dark(#fff,#161718)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th{font-weight:500;color:var(--sua);text-align:left;padding:4px 6px 6px 0;border-bottom:1px solid var(--ink)}td{padding:0 6px 0 0;border-bottom:1px solid var(--lin);height:40px}th:nth-child(n+3),td:nth-child(n+3){text-align:right;padding:0 0 0 12px}td button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--lin);text-underline-offset:3px}tr.sel{font-weight:600}tr.sel button{text-decoration-color:var(--ac)}.gr{color:var(--sua)}
+details{margin-top:18px;border-top:1px solid var(--lin);padding-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}a{color:inherit}
+@media(max-width:1080px){body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto;overflow:visible;overflow-x:clip}html{height:auto}#lienzo{grid-column:1/-1;grid-row:1;height:min(74vh,640px);height:min(74dvh,640px)}aside{overflow:visible}#der{border-left:0}}
+@media(max-width:640px){body{display:block}#izq{border:0;padding-bottom:6px}#lienzo{height:78vh;height:78dvh}aside{padding-inline:max(16px,env(safe-area-inset-left,0px))}#der{border-top:1px solid var(--lin)}.num{gap:4px 16px}.num b{font-size:20px}}
+</style>
+<div id="lienzo"><div id="fin" role="status" hidden></div>
+<div id="hud"><div class="num"><div><b id="h-t">0</b>s de misión</div><div><b id="h-o">0</b>Mop acumuladas</div><div><b id="h-n">C0</b>nivel de cómputo</div><div><b id="h-a">0</b>celdas dudosas</div></div>
+<div id="bar" role="img" aria-label="Nivel de cómputo usado en cada ciclo de percepción; pulsa para saltar"></div>
+<div class="fila"><div class="fila" style="justify-content:flex-start"><button class="b p" id="play" type="button">Pausar</button><div class="seg" id="s-vel" role="group" aria-label="Velocidad"></div><button class="b" id="cerca" type="button">Ver robot</button></div><label class="ch"><input type="checkbox" id="seguir" checked>Seguir al robot</label></div></div></div>
+<aside id="izq" style="order:-1"><h1>Odyssey Robotic Navigation</h1>
+<p><b>¿Cuánto debe calcular un robot para no caerse?</b></p>
+<p>Elige terreno, robot y cómputo. La simulación corre en tu navegador con el mismo algoritmo del artículo.</p>
+<h2>Terreno</h2><div class="seg" id="s-esc" role="group" aria-label="Terreno"></div>
+<div class="fila"><label class="f" for="dif">Dificultad</label><b id="dif-v">45 %</b></div><input type="range" id="dif" min="0" max="100" step="5" value="45">
+<div class="fila" style="justify-content:flex-start"><button class="b" id="otro" type="button">Generar otro</button><button class="b" id="quitar" type="button" hidden>Quitar lo añadido</button></div>
+<label class="f">Añadir obstáculo: elige y pulsa sobre el terreno</label><div class="seg" id="s-col" role="group" aria-label="Obstáculo por colocar"></div>
+<h2>Robot</h2><div class="seg" id="s-rob" role="group" aria-label="Robot"></div>
+<h2>Cómputo para percibir</h2><select id="pol" aria-label="Política de cómputo"></select>
+<label class="f">Sensor de profundidad</label><div class="seg" id="s-sen" role="group" aria-label="Sensor"></div>
+<label class="f" for="tray">Optimización de la trayectoria</label><select id="tray"><option value="5">ADMM de consenso</option><option value="4">EXTRA</option><option value="3">Seguimiento de gradiente (DIGing)</option><option value="2">Gradiente distribuido (DGD)</option><option value="1">Consenso de óptimos locales</option><option value="6">MPPI centralizado</option><option value="0">Solo A*</option></select>
+<label class="f" for="recon">Reconstrucción de obstáculos</label><select id="recon"><option value="0">Algoritmo genético</option><option value="1">Evolución diferencial</option><option value="2">Enjambre de partículas</option><option value="-1">Sin reconstrucción</option></select></aside>
+<aside id="der"><h2 style="margin-top:4px">Mejor opción para este terreno</h2><p id="rec"></p><button class="b" id="usar" type="button" hidden>Usar esta opción</button>
+<h2>El mismo robot con otros cómputos</h2><table><thead><tr><th>Cómputo</th><th>Resultado</th><th>s</th><th>Mop</th></tr></thead><tbody id="tab"></tbody></table>
+<h2>Qué se dibuja</h2>
+<label class="ch"><input type="checkbox" id="c-nube" checked><i style="background:var(--n4)"></i>Nube de puntos medida</label>
+<label class="ch"><input type="checkbox" id="c-mapa"><i style="background:var(--mal)"></i>Mapa de transitabilidad</label>
+<label class="ch"><input type="checkbox" id="c-prim" checked><i style="background:var(--prim)"></i>Obstáculos reconstruidos</label>
+<label class="ch"><input type="checkbox" id="c-opt" checked><i style="background:var(--ink)"></i>Ruta con el mapa verdadero</label>
+<label class="ch"><input type="checkbox" checked disabled><i style="background:var(--ac)"></i>Ruta que planea el robot</label>
+<details><summary>Cómo leer la simulación</summary><p>Cada barra de la línea de tiempo es un ciclo de percepción: más alta y más oscura, más cómputo. La política adaptativa mira con la cámara y solo mide profundidad donde la cámara no basta para saber si ese robot puede pasar.</p><p>Mop son millones de operaciones contadas por el modelo de costo. El tiempo incluye el cálculo a 100 Mop/s. Los límites de cada robot son representativos de su clase, no de un producto. La cámara es un modelo estadístico de error, no una imagen procesada.</p></details></aside>
